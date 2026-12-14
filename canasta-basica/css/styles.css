@@ -234,6 +234,9 @@ input[type=range] { width: 100%; accent-color: var(--green); height: 2rem; curso
 }
 
 
+/* ---------- Pie de página ---------- */
+.site-footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); text-align: center; font-size: .8rem; color: var(--muted); letter-spacing: .2px; }
+
 /* ---------- Instalar app ---------- */
 .install-chip { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-weight: 800; font-size: .85rem; padding: .45rem .8rem; border-radius: 999px; border: none; background: var(--yellow); color: var(--green-dark); cursor: pointer; margin-left: auto; }
 .install-chip[hidden] { display: none; }

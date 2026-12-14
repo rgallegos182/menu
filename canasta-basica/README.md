@@ -30,11 +30,19 @@ y entra a http://localhost:8080.
 
 ## Publicar en Netlify
 
+**Opción 1: conectar el repositorio (se actualiza sola con cada cambio)**
+
+1. En https://app.netlify.com elige **Add new site → Import an existing project → GitHub**.
+2. Selecciona el repositorio `rgallegos182/menu` y la rama que quieras publicar.
+3. No cambies nada más: el archivo `netlify.toml` de la raíz ya indica la carpeta `canasta-basica` y que no hay que compilar.
+4. Toca **Deploy**. Netlify te da un enlace `https://….netlify.app`.
+
+**Opción 2: arrastrar la carpeta**
+
 1. Entra a https://app.netlify.com/drop.
 2. Arrastra la carpeta `canasta-basica` completa (no solo `index.html`).
-3. Netlify te da un enlace `https://….netlify.app` que funciona en celular y computadora, y desde ahí se puede instalar la app.
 
-O conecta el repositorio en Netlify y usa `canasta-basica` como *base directory* (el archivo `netlify.toml` ya está listo).
+En ambos casos el archivo `_headers` hace que las apps instaladas reciban las actualizaciones.
 
 ## Estructura
 

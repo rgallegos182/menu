@@ -1,5 +1,5 @@
 /* Smart Groceries SV — Service worker: guarda la app para abrirla sin conexión. */
-var CACHE = "sg-v2";
+var CACHE = "sg-v3";
 var FILES = [
   "./", "index.html", "css/styles.css", "manifest.webmanifest",
   "js/icons.js", "js/data.js", "js/planner.js", "js/recipes.js", "js/app.js", "js/pwa.js",

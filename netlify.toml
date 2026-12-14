@@ -1,0 +1,5 @@
+# Netlify: publica la app de la carpeta canasta-basica (sitio estático, sin compilación).
+[build]
+  base = "canasta-basica"
+  publish = "."
+  command = ""
