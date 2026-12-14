@@ -233,6 +233,65 @@ input[type=range] { width: 100%; accent-color: var(--green); height: 2rem; curso
   .actions .btn { flex: 1; }
 }
 
+
+/* ---------- Instalar app ---------- */
+.install-chip { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-weight: 800; font-size: .85rem; padding: .45rem .8rem; border-radius: 999px; border: none; background: var(--yellow); color: var(--green-dark); cursor: pointer; margin-left: auto; }
+.install-chip[hidden] { display: none; }
+.install-box { text-align: center; width: min(420px, 100%); }
+.install-box h2 { justify-content: center; padding: 0 2rem; }
+.install-icon { border-radius: 18px; margin: .4rem auto .6rem; display: block; box-shadow: var(--shadow); }
+.install-steps { text-align: left; margin: .4rem 0 1rem; padding-left: 1.3rem; display: grid; gap: .5rem; }
+.btn.wide { width: 100%; margin-top: .5rem; }
+
+/* ---------- Fecha de precios ---------- */
+.price-date { display: flex; align-items: center; gap: .55rem; padding: .7rem 1rem; margin-bottom: .8rem; border-radius: 12px; background: var(--green); color: #fff; font-size: .95rem; }
+.price-date b { color: var(--yellow); }
+.price-date .ic { flex: none; }
+
+/* ---------- Pantalla de carga ---------- */
+.loading { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; background: rgba(245, 248, 246, .96); }
+.loading[hidden] { display: none; }
+.loading-box { width: min(440px, 100%); text-align: center; }
+.loading-box h2 { font-size: 1.45rem; margin: 1rem 0 .4rem; color: var(--green-dark); }
+.loading-box p { color: var(--muted); margin: 0 0 .6rem; min-height: 1.5em; }
+.progress.big { height: 14px; }
+.progress.big div { transition: width .1s linear; }
+body.busy { overflow: hidden; }
+.cart-anim { position: relative; width: 150px; height: 120px; margin: 0 auto; }
+.cart-anim .cart { position: absolute; left: 30px; bottom: 0; width: 90px; height: 90px; color: var(--green); stroke-width: 1.8; animation: roll 1.2s ease-in-out infinite; }
+.cart-anim .food { position: absolute; top: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--yellow); color: var(--green-dark); opacity: 0; animation: drop 2.4s ease-in infinite; }
+.cart-anim .food .ic { width: 18px; height: 18px; }
+.cart-anim .f1 { left: 52px; animation-delay: 0s; }
+.cart-anim .f2 { left: 78px; animation-delay: .6s; }
+.cart-anim .f3 { left: 62px; animation-delay: 1.2s; }
+.cart-anim .f4 { left: 88px; animation-delay: 1.8s; }
+@keyframes roll { 0%, 100% { transform: translateX(-6px) rotate(-2deg); } 50% { transform: translateX(6px) rotate(2deg); } }
+@keyframes drop { 0% { opacity: 0; transform: translateY(-10px) scale(.8); } 15% { opacity: 1; } 60% { opacity: 1; transform: translateY(48px) scale(1); } 75%, 100% { opacity: 0; transform: translateY(58px) scale(.6); } }
+@media (prefers-reduced-motion: reduce) {
+  .cart-anim .cart, .cart-anim .food { animation: none; }
+  .cart-anim .food { opacity: 1; top: 30px; }
+  .screen { animation: none; }
+}
+
+/* ---------- Menú en cuadro diario ---------- */
+.menu-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); font-size: .92rem; }
+.menu-table th, .menu-table td { padding: .55rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.menu-table thead th { background: var(--green); color: #fff; font-weight: 800; white-space: nowrap; }
+.menu-table tbody th { background: var(--green-soft); color: var(--green-dark); white-space: nowrap; width: 4.5rem; }
+.menu-table tbody tr:last-child > * { border-bottom: none; }
+.menu-table td button { background: none; border: none; padding: 0; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.menu-table td button:hover { color: var(--green-dark); text-decoration: underline; }
+@media (max-width: 640px) {
+  .menu-table thead { display: none; }
+  .menu-table, .menu-table tbody, .menu-table tr { display: block; }
+  .menu-table tr { border-bottom: 6px solid var(--bg); }
+  .menu-table tbody th { display: block; width: auto; }
+  .menu-table td { display: grid; grid-template-columns: 5.6rem 1fr; gap: .4rem; }
+  .menu-table td::before { content: attr(data-l); font-weight: 700; color: var(--muted); font-size: .82rem; }
+  .steps { order: 3; }
+  .install-chip { font-size: .8rem; padding: .4rem .7rem; }
+}
+
 /* ---------- Impresión ---------- */
 @media print {
   .no-print, .toast, .modal { display: none !important; }

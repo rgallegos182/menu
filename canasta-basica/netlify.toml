@@ -1,0 +1,8 @@
+# Sitio estático: se publica la carpeta tal cual, sin compilación.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

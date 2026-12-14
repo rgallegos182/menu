@@ -12,6 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Smart Groceries">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
   <header class="topbar no-print">
@@ -22,6 +28,7 @@
         <small>Canasta Básica</small>
       </div>
     </div>
+    <button class="install-chip" id="btn-install" type="button" hidden><svg class="ic"><use href="#i-download"/></svg> Instalar app</button>
     <ol class="steps" aria-label="Pasos">
       <li data-step="1" class="active"><span>1</span> Presupuesto</li>
       <li data-step="2"><span>2</span> Supermercado</li>
@@ -109,10 +116,12 @@
       <div role="tabpanel" id="panel-list" aria-labelledby="tab-list">
         <div class="toolbar">
           <button class="btn primary" id="btn-cart" type="button"><svg class="ic"><use href="#i-shopping-cart"/></svg> Agregar todo al carrito</button>
+          <button class="btn" id="btn-pdf" type="button"><svg class="ic"><use href="#i-file-down"/></svg> Descargar PDF</button>
           <button class="btn" id="btn-print" type="button"><svg class="ic"><use href="#i-printer"/></svg> Imprimir lista</button>
           <button class="btn" id="btn-copy" type="button"><svg class="ic"><use href="#i-copy"/></svg> Copiar</button>
           <a class="btn" id="btn-whatsapp" target="_blank" rel="noopener"><svg class="ic"><use href="#i-share-2"/></svg> WhatsApp</a>
         </div>
+        <div class="price-date" id="price-date"></div>
         <div id="notices"></div>
         <div id="list"></div>
         <p class="footnote" id="data-note"></p>
@@ -160,6 +169,42 @@
     </div>
   </div>
 
+  <!-- Pantalla de carga -->
+  <div class="loading no-print" id="loading" hidden role="alertdialog" aria-modal="true" aria-labelledby="loading-title" aria-describedby="loading-msg">
+    <div class="loading-box">
+      <div class="cart-anim" aria-hidden="true">
+        <span class="food f1"><svg class="ic"><use href="#i-carrot"/></svg></span>
+        <span class="food f2"><svg class="ic"><use href="#i-egg"/></svg></span>
+        <span class="food f3"><svg class="ic"><use href="#i-wheat"/></svg></span>
+        <span class="food f4"><svg class="ic"><use href="#i-banana"/></svg></span>
+        <svg class="ic cart"><use href="#i-shopping-cart"/></svg>
+      </div>
+      <h2 id="loading-title">Estamos creando tu lista de compras</h2>
+      <p id="loading-msg">Revisando precios…</p>
+      <div class="progress big"><div id="loading-bar"></div></div>
+      <p class="small" id="loading-pct">0%</p>
+    </div>
+  </div>
+
+  <!-- Ventana: instalar la app -->
+  <div class="modal no-print" id="install-modal" hidden role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <div class="modal-box install-box">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+      <img class="install-icon" src="icons/icon-192.png" alt="" width="72" height="72">
+      <h2 id="install-title">Instala Smart Groceries SV</h2>
+      <p>Tenla en tu pantalla de inicio como una app: se abre más rápido, en pantalla completa y funciona aunque no tengas internet.</p>
+      <div id="install-android">
+        <button class="btn primary wide" id="install-go" type="button"><svg class="ic"><use href="#i-download"/></svg> Instalar ahora</button>
+      </div>
+      <ol class="install-steps" id="install-ios" hidden>
+        <li>Toca el botón <b>Compartir</b> <svg class="ic"><use href="#i-share"/></svg> en la barra de Safari.</li>
+        <li>Elige <b>«Agregar a pantalla de inicio»</b> <svg class="ic"><use href="#i-square-plus"/></svg>.</li>
+        <li>Toca <b>Agregar</b>. ¡Listo!</li>
+      </ol>
+      <button class="btn ghost wide" id="install-later" type="button">Ahora no</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Versión para imprimir -->
@@ -170,5 +215,6 @@
   <script src="js/planner.js"></script>
   <script src="js/recipes.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>

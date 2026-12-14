@@ -13,7 +13,10 @@ Resultado:
 - **Lista de compras** con precios reales de la tienda elegida, un enlace a cada producto y la seguridad de que **el total nunca pasa del presupuesto** (también al usar los botones + / −).
 - **Agregar todo al carrito**: un asistente que abre cada producto en la tienda, uno por uno o todos en pestañas, más un enlace directo al carrito.
 - **Imprimir lista** (con casillas y menú), **copiar** o **compartir por WhatsApp**.
-- Pestaña **Platos y menú**: platos que se pueden preparar con lo comprado y un menú de desayuno, almuerzo y cena para cada día del periodo.
+- **Descargar PDF**: lista de compras con casillas y enlaces, menú diario en cuadro (desayuno, almuerzo y cena), porciones diarias recomendadas por persona y recomendaciones nutricionales.
+- Pestaña **Platos y menú**: platos que se pueden preparar con lo comprado y un cuadro con el menú de desayuno, almuerzo y cena para cada día del periodo.
+- **Precios actualizados hasta** una fecha visible en la lista, el PDF y la impresión.
+- **Instalable como app** (PWA): ventana para instalarla en Android, Chrome y Edge, e instrucciones para iPhone (Safari → Compartir → Agregar a pantalla de inicio). Funciona sin conexión una vez instalada.
 
 ## Cómo usarla
 
@@ -25,6 +28,14 @@ cd canasta-basica && python3 -m http.server 8080
 
 y entra a http://localhost:8080.
 
+## Publicar en Netlify
+
+1. Entra a https://app.netlify.com/drop.
+2. Arrastra la carpeta `canasta-basica` completa (no solo `index.html`).
+3. Netlify te da un enlace `https://….netlify.app` que funciona en celular y computadora, y desde ahí se puede instalar la app.
+
+O conecta el repositorio en Netlify y usa `canasta-basica` como *base directory* (el archivo `netlify.toml` ya está listo).
+
 ## Estructura
 
 | Archivo | Contenido |
@@ -35,11 +46,14 @@ y entra a http://localhost:8080.
 | `js/planner.js` | Cálculo de cantidades y ajuste al presupuesto (en centavos) |
 | `js/recipes.js` | Recetas y generador del menú |
 | `js/app.js` | Interfaz |
+| `js/pwa.js` | Ventana de instalación y modo sin conexión |
+| `sw.js`, `manifest.webmanifest`, `icons/` | Archivos de la app instalable |
 | `js/icons.js` | Íconos de [Lucide](https://lucide.dev) (licencia ISC) |
+| `js/vendor/` | [jsPDF](https://github.com/parallax/jsPDF) 4.2.1 y jsPDF-AutoTable 5.0.9 (licencia MIT) para crear el PDF |
 
 ## Precios
 
-Los precios están en `js/data.js`: se recopilaron de las tiendas en línea de cada supermercado en diciembre de 2026, y cada producto lleva el enlace a su ficha o a su categoría. Si un producto aparecía con varios precios, se usó el más alto. Para actualizarlos, edita `price` (y `url` si cambia) en ese archivo.
+Los precios están en `js/data.js`: se recopilaron de las tiendas en línea de cada supermercado y se revisaron el 14 de diciembre de 2026, y cada producto lleva el enlace a su ficha o a su categoría. Si un producto aparecía con varios precios, se usó el más alto. Para actualizarlos, edita `price` (y `url` si cambia) en ese archivo, cambia `DATA_DATE` y `DATA_DATE_ISO` a la fecha de la revisión, y sube el número de `CACHE` en `sw.js` para que las apps instaladas reciban los cambios.
 
 ## Créditos
 

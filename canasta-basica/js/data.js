@@ -2,8 +2,8 @@
  * Smart Groceries SV — Catálogo de precios
  * ----------------------------------------
  * Precios en USD recopilados de las tiendas en línea de cada supermercado
- * (fichas de producto y páginas de categoría indexadas), consultados en
- * diciembre de 2026. Cuando una misma presentación aparecía con varios
+ * (fichas de producto y páginas de categoría indexadas), revisados el
+ * 14 de diciembre de 2026. Cuando una misma presentación aparecía con varios
  * precios, se usa el MÁS ALTO encontrado, para que la lista nunca quede por
  * encima del presupuesto si una promoción ya terminó.
  *
@@ -17,7 +17,9 @@
 (function (global) {
   "use strict";
 
-  var DATA_DATE = "diciembre 2026";
+  // Fecha de la última revisión de precios (actualízala cada vez que cambies precios).
+  var DATA_DATE = "14 de diciembre de 2026";
+  var DATA_DATE_ISO = "2026-12-14";
 
   // Unidades base: g (gramos), ml (mililitros), u (unidades)
   // perDay: cantidad diaria sugerida por persona para una dieta balanceada.
@@ -144,7 +146,7 @@
       { key: "pasta",   name: "Pasta Larga Fama Espagueti 4 Pack 800 g", amount: 800, price: 1.75, url: WM + "/abarrotes" },
       { key: "avena",   name: "Avena Quaker Integral Hojuelas 300 g", amount: 300, price: 1.27, url: WM + "/avena-quaker-integral-hojuelas-300-g-2-6-7-3-8-2/p" },
       { key: "avena",   name: "Avena Quaker Nutremas 900 g", amount: 900, price: 3.45, url: WM + "/abarrotes/cereales-y-barras/avena-y-granola" },
-      { key: "huevo",   name: "Huevo Mediano Marrón Frescos 30 U", amount: 30, price: 5.20, url: WM + "/lacteos/huevo" },
+      { key: "huevo",   name: "Huevo Mediano Marrón Frescos 30 U", amount: 30, price: 5.65, url: WM + "/lacteos/huevo" },
       { key: "pollo",   name: "Pechuga de Pollo Indio sin ala (libra)", amount: LB, price: 2.10, url: WM + "/carnes-embutidos-y-mariscos/pollo-y-pavo/pechuga" },
       { key: "carne",   name: "Carne Molida Don Cristóbal Especial (libra)", amount: LB, price: 3.70, url: WM + "/carne-molida-don-cristobal-especial-lb/p" },
       { key: "atun",    name: "Atún Calvo en Agua 3 Pack 426 g", amount: 426, price: 4.40, url: WM + "/abarrotes" },
@@ -199,6 +201,7 @@
 
   global.SG_DATA = {
     DATA_DATE: DATA_DATE,
+    DATA_DATE_ISO: DATA_DATE_ISO,
     INGREDIENTS: INGREDIENTS,
     DIETS: DIETS,
     STORES: STORES,
