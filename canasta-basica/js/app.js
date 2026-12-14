@@ -37,7 +37,7 @@
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 4500);
   }
 
   function save() {
@@ -385,7 +385,10 @@
       '<tfoot><tr><td></td><td>Total</td><td></td><td></td><td class="num">' + money(totals()) + "</td></tr></tfoot></table>" +
       "<h2>Menú sugerido</h2><div class=\"days\">" + days + "</div>" +
       '<p class="meta">Precios de ' + esc(s.name) + " en línea (" + esc(D.DATA_DATE) + "); pueden variar.</p>";
-    window.print();
+    var framed = false;
+    try { framed = window.self !== window.top; } catch (e) { framed = true; }
+    if (framed) toast("Si no aparece la ventana de impresión, abre la app en tu navegador o usa Copiar / WhatsApp.");
+    try { window.print(); } catch (e) { /* impresión no disponible */ }
   }
 
   // ---------- Asistente de carrito ----------
@@ -418,15 +421,24 @@
     }).join("");
     $("#cart-progress").style.width = Math.round(done / items.length * 100) + "%";
     $("#cart-count").textContent = done + " de " + items.length + " productos abiertos";
-    $("#cart-next").disabled = done >= items.length;
+    var next = items.filter(function (it) { return !state.opened[state.plan.items.indexOf(it)]; })[0];
+    var nb = $("#cart-next");
+    if (next) {
+      nb.href = next.product.url;
+      nb.setAttribute("data-open", String(state.plan.items.indexOf(next)));
+      nb.removeAttribute("aria-disabled");
+    } else {
+      nb.removeAttribute("href");
+      nb.removeAttribute("data-open");
+      nb.setAttribute("aria-disabled", "true");
+    }
   }
   function cartNext() {
-    var next = activeItems().filter(function (it) { return !state.opened[state.plan.items.indexOf(it)]; })[0];
-    if (!next) return;
-    var idx = state.plan.items.indexOf(next);
-    if (openWin(next.product.url)) state.opened[idx] = true;
-    else blocked(1);
-    renderCartList();
+    // Enlace normal: el navegador abre la tienda; aquí solo se marca como abierto.
+    var idx = $("#cart-next").getAttribute("data-open");
+    if (idx === null) return;
+    state.opened[+idx] = true;
+    setTimeout(renderCartList, 0);
   }
   function cartAll() {
     var fails = 0;
@@ -442,7 +454,7 @@
     var el = $("#cart-blocked");
     el.hidden = false;
     el.textContent = "Tu navegador bloqueó " + n + (n === 1 ? " pestaña" : " pestañas") +
-      ". Permite las ventanas emergentes para esta página o usa «Abrir siguiente producto».";
+      ". Usa «Abrir siguiente producto» o toca cada producto de la lista.";
   }
 
   // ---------- Platos ----------

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smart Groceries SV — Canasta Básica</title>
+  <meta name="claude:search" content="App para armar la lista de compras de la canasta básica en El Salvador según presupuesto, periodo y número de personas. Se elige el supermercado y el tipo de dieta, y la app genera la lista con precios y enlaces a la tienda en línea, más un menú de platos para cada día. Diseño verde y limpio con pasos, tarjetas y pestañas.">
   <meta name="description" content="Arma tu canasta básica según tu presupuesto, tu familia y tu supermercado favorito en El Salvador.">
   <meta name="theme-color" content="#0f7a4a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f7a4a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='21' r='1'/%3E%3Ccircle cx='19' cy='21' r='1'/%3E%3Cpath d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'/%3E%3C/svg%3E">
@@ -137,7 +138,7 @@
       <div class="progress"><div id="cart-progress"></div></div>
       <p class="small center" id="cart-count"></p>
       <div class="cart-actions">
-        <button class="btn primary" id="cart-next" type="button"><svg class="ic"><use href="#i-external-link"/></svg> Abrir siguiente producto</button>
+        <a class="btn primary" id="cart-next" target="_blank" rel="noopener"><svg class="ic"><use href="#i-external-link"/></svg> Abrir siguiente producto</a>
         <button class="btn" id="cart-all" type="button">Abrir todos en pestañas</button>
         <a class="btn" id="cart-go" target="_blank" rel="noopener">Ir a mi carrito</a>
       </div>
