@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Groceries SV — Canasta Básica</title>
+  <meta name="description" content="Arma tu canasta básica según tu presupuesto, tu familia y tu supermercado favorito en El Salvador.">
+  <meta name="theme-color" content="#0f7a4a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f7a4a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='21' r='1'/%3E%3Ccircle cx='19' cy='21' r='1'/%3E%3Cpath d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <span class="brand-logo"><svg class="ic"><use href="#i-shopping-cart"/></svg></span>
+      <div>
+        <strong>Smart Groceries SV</strong>
+        <small>Canasta Básica</small>
+      </div>
+    </div>
+    <ol class="steps" aria-label="Pasos">
+      <li data-step="1" class="active"><span>1</span> Presupuesto</li>
+      <li data-step="2"><span>2</span> Supermercado</li>
+      <li data-step="3"><span>3</span> Tu lista</li>
+    </ol>
+  </header>
+
+  <main id="app" class="no-print">
+    <!-- PASO 1 -->
+    <section class="screen active" id="step-1" aria-labelledby="t1">
+      <h1 id="t1">¿Cuánto quieres gastar?</h1>
+      <p class="lead">Mueve el control para elegir tu presupuesto, el periodo y cuántas personas van a comer.</p>
+
+      <div class="card">
+        <label class="field-label" for="budget"><svg class="ic"><use href="#i-wallet"/></svg> Presupuesto</label>
+        <div class="budget-display">
+          <span class="currency">$</span>
+          <input id="budget-number" type="number" inputmode="decimal" min="5" max="1500" step="5" aria-label="Presupuesto en dólares">
+        </div>
+        <input id="budget" type="range" min="5" max="1500" step="5" aria-describedby="budget-hint">
+        <div class="range-scale"><span>$5</span><span>$1,500</span></div>
+        <p class="hint" id="budget-hint"></p>
+      </div>
+
+      <div class="card">
+        <span class="field-label"><svg class="ic"><use href="#i-calendar-days"/></svg> ¿Para cuánto tiempo?</span>
+        <div class="segmented" role="radiogroup" aria-label="Periodo" id="period">
+          <button type="button" role="radio" data-days="7">Semanal<small>7 días</small></button>
+          <button type="button" role="radio" data-days="15">Quincenal<small>15 días</small></button>
+          <button type="button" role="radio" data-days="30">Mensual<small>30 días</small></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="field-label" for="people"><svg class="ic"><use href="#i-users"/></svg> ¿Para cuántas personas?</label>
+        <div class="stepper">
+          <button type="button" id="people-minus" aria-label="Quitar una persona"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <output id="people-out" for="people">1</output>
+          <button type="button" id="people-plus" aria-label="Agregar una persona"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+        <input id="people" type="range" min="1" max="10" step="1" aria-label="Número de personas">
+        <div class="range-scale"><span>1</span><span>10 personas</span></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="to-step-2" type="button">Continuar <svg class="ic"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </section>
+
+    <!-- PASO 2 -->
+    <section class="screen" id="step-2" aria-labelledby="t2">
+      <h1 id="t2">¿Dónde compras?</h1>
+      <p class="lead">Toca el logo de tu supermercado. Todos tienen tienda en línea en El Salvador.</p>
+      <div class="stores" id="stores" role="radiogroup" aria-label="Supermercado"></div>
+
+      <div id="diet-panel" class="diet-panel" hidden>
+        <h2>¿Qué prefieres priorizar?</h2>
+        <p class="lead small">Elegimos los productos según el tipo de alimentación.</p>
+        <div class="diets" id="diets" role="radiogroup" aria-label="Tipo de dieta"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" type="button" data-go="1"><svg class="ic"><use href="#i-arrow-left"/></svg> Atrás</button>
+        <button class="btn primary" id="generate" type="button" disabled><svg class="ic"><use href="#i-sparkles"/></svg> Generar mi lista</button>
+      </div>
+    </section>
+
+    <!-- PASO 3 -->
+    <section class="screen" id="step-3" aria-labelledby="t3">
+      <div class="result-head">
+        <div>
+          <h1 id="t3">Tu canasta</h1>
+          <p class="lead" id="result-sub"></p>
+        </div>
+        <button class="btn ghost small" type="button" data-go="2"><svg class="ic"><use href="#i-refresh-cw"/></svg> Cambiar opciones</button>
+      </div>
+
+      <div class="summary" id="summary"></div>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true"><svg class="ic"><use href="#i-list-checks"/></svg> Lista de compras</button>
+        <button role="tab" id="tab-meals" aria-controls="panel-meals" aria-selected="false"><svg class="ic"><use href="#i-chef-hat"/></svg> Platos y menú</button>
+      </div>
+
+      <div role="tabpanel" id="panel-list" aria-labelledby="tab-list">
+        <div class="toolbar">
+          <button class="btn primary" id="btn-cart" type="button"><svg class="ic"><use href="#i-shopping-cart"/></svg> Agregar todo al carrito</button>
+          <button class="btn" id="btn-print" type="button"><svg class="ic"><use href="#i-printer"/></svg> Imprimir lista</button>
+          <button class="btn" id="btn-copy" type="button"><svg class="ic"><use href="#i-copy"/></svg> Copiar</button>
+          <a class="btn" id="btn-whatsapp" target="_blank" rel="noopener"><svg class="ic"><use href="#i-share-2"/></svg> WhatsApp</a>
+        </div>
+        <div id="notices"></div>
+        <div id="list"></div>
+        <p class="footnote" id="data-note"></p>
+      </div>
+
+      <div role="tabpanel" id="panel-meals" aria-labelledby="tab-meals" hidden>
+        <h2>Platos que puedes preparar</h2>
+        <p class="lead small">Con los productos de tu lista. Toca un plato para ver cómo prepararlo.</p>
+        <div class="recipes" id="recipes"></div>
+        <h2 id="menu-title">Menú día por día</h2>
+        <div class="menu-plan" id="menu-plan"></div>
+        <p class="footnote">Imágenes: Wikipedia / Wikimedia Commons (licencias libres). Íconos: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (licencia ISC).</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ventana: asistente de carrito -->
+  <div class="modal no-print" id="cart-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+      <h2 id="cart-title"><svg class="ic"><use href="#i-shopping-cart"/></svg> Agregar al carrito</h2>
+      <p class="small" id="cart-explain"></p>
+      <div class="progress"><div id="cart-progress"></div></div>
+      <p class="small center" id="cart-count"></p>
+      <div class="cart-actions">
+        <button class="btn primary" id="cart-next" type="button"><svg class="ic"><use href="#i-external-link"/></svg> Abrir siguiente producto</button>
+        <button class="btn" id="cart-all" type="button">Abrir todos en pestañas</button>
+        <a class="btn" id="cart-go" target="_blank" rel="noopener">Ir a mi carrito</a>
+      </div>
+      <p class="small warn" id="cart-blocked" hidden></p>
+      <ol class="cart-list" id="cart-list"></ol>
+    </div>
+  </div>
+
+  <!-- Ventana: receta -->
+  <div class="modal no-print" id="recipe-modal" hidden role="dialog" aria-modal="true" aria-labelledby="recipe-title">
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+      <div class="recipe-img big" id="recipe-img"></div>
+      <h2 id="recipe-title"></h2>
+      <p id="recipe-steps"></p>
+      <h3>Ingredientes de tu lista</h3>
+      <ul class="chips" id="recipe-ings"></ul>
+      <p class="credit" id="recipe-credit"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Versión para imprimir -->
+  <div id="print-area" class="print-only"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/recipes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
